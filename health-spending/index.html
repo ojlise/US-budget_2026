@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Follow the Health Dollar</title>
+<title>Follow the Health Dollar | US Health Care Atlas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -73,9 +73,88 @@ th{font-family:"Red Hat Display",sans-serif}
 .scroll{overflow-x:auto}
 .src li{margin-bottom:6px;font-size:14px}
 .src a{color:inherit}
-html{scroll-padding-top:72px}
+html{scroll-padding-top:82px}
+#impact .big{font-size:clamp(24px,4vw,38px)}
+.ledger strong{max-width:60%;white-space:normal!important;overflow-wrap:anywhere;text-align:right}
+.compare>div{overflow-wrap:anywhere}
+#exBar div{color:#fff;text-shadow:0 1px 3px #000}
+#flow text:not(.h){font-size:12px}
+#flow .lk{cursor:default}
+@media(max-width:480px){.note{overflow-wrap:anywhere}.shift{display:block}.panel{padding:14px}.stack td{padding-inline-start:7.3em}.stack td::before{margin-inline-start:-7.3em;width:7em}}
+
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}.row{grid-template-columns:minmax(0,1fr) auto}.row .bar{grid-column:1/-1;grid-row:2}}
 @media(prefers-reduced-motion:reduce){.lk,.tip{transition:none}}
+
+:root{--teal:light-dark(#007971,#56e0cd);--accent:light-dark(#bd124e,#ff84ae);--mag:var(--accent)}
+body{font-variant-numeric:tabular-nums}
+a{color:inherit;text-underline-offset:3px}
+nav{background:var(--panel);position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;gap:4px;padding:0 12px}
+nav a{padding:15px 8px;text-decoration:none;font-weight:700;border-bottom:3px solid transparent}
+nav a:hover,nav a[aria-current]{color:var(--accent);border-color:currentColor}
+nav b,.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.11em;font-weight:800}
+nav b{color:var(--accent);margin-right:7px}
+.eyebrow{color:var(--teal);margin-bottom:14px}
+.top .eyebrow{color:#70e4d9}
+.top h1{max-width:23ch;letter-spacing:-.03em}
+.top p{font-size:18px;max-width:74ch}
+.new,.tag{display:inline-block;padding:4px 10px;line-height:1.35;font-size:12px;font-weight:700;border-radius:6px;background:var(--magsoft);color:var(--accent)}
+.new{background:#bd124e;color:white;margin-left:6px;letter-spacing:.06em}
+.meas{color:light-dark(#006560,#87eee2);background:light-dark(#d5f4ed,#103b43)}
+.est{color:light-dark(#714606,#ffda90);background:light-dark(#fff1cc,#473617)}
+.split{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:12px 0}
+.strip{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:20px}
+.strip button{border:1px solid var(--line);padding:9px 2px;border-radius:8px;background:var(--bg);font:inherit;font-weight:700;color:inherit;cursor:pointer}
+.strip button[aria-pressed=true]{background:var(--band);color:white;border-color:#3981d3}
+.strip i{display:block;background:#4780cf;width:55%;margin:0 auto 6px;border-radius:3px 3px 0 0}
+.strip button[aria-pressed=true] i{background:#ff719f}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));gap:12px;margin:16px 0}
+.readout>div{border-left:3px solid var(--teal);padding-left:10px;font-size:14px;color:var(--mute)}
+.readout strong{display:block;font-size:clamp(19px,2.2vw,26px);color:var(--ink);overflow-wrap:anywhere}
+.readout small{font-size:13px}
+.fields{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:16px 0}
+.fields label{font-size:14px;font-weight:600;display:flex;flex-direction:column;justify-content:space-between;gap:4px}
+select,.action{padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:inherit;max-width:100%;font:inherit;cursor:pointer}
+.fields input[type=number]{max-width:none}
+summary{font-weight:bold;cursor:pointer}
+details[open] summary{margin-bottom:14px}
+.panel+.panel:not(.grid2>*),.space{margin-top:22px}
+.paper{background:var(--panel);border-block:1px solid var(--line)}
+.row:not([role]){cursor:default}
+.note{font-size:14px}
+.note:last-child{margin-bottom:0}
+.track{height:14px;border-radius:3px;background:var(--line);overflow:hidden}
+.track i{display:block;height:100%;background:var(--teal)}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;max-width:310px;margin:16px auto}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--line)}
+.dots i.lit{background:var(--accent)}
+.compare{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:8px 24px}
+.compare>div{padding:8px 0;border-bottom:1px solid var(--line)}
+.compare .track{height:8px;margin:5px 0}
+.compare b{display:block}
+.compare small{display:block;color:var(--mute)}
+input[type=range]{accent-color:var(--accent);width:100%;min-height:28px;margin:0}
+.slider{margin:10px 0;display:block;font-size:15px}
+.slider b{float:right;color:var(--accent)}
+.ledger>div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.ledger strong{white-space:nowrap}
+:focus-visible{outline:3px solid #4985e0;outline-offset:2px}
+#flow text{pointer-events:none}
+#flow text.h{font-size:13px}
+#flow{height:660px}
+#compact{display:none}
+@media(max-width:1140px){#flow{display:none}#compact{display:block}}
+@media(max-width:760px){
+nav a{font-size:13px;text-align:center;padding:9px 1px}nav b{display:block;margin:0}
+nav .wrap{padding:0 6px}
+.kpis{grid-template-columns:1fr 1fr}.kpi{padding-left:9px}.kpi b{font-size:23px}
+.compare{grid-template-columns:1.2fr 1fr 1fr;gap:4px 10px;font-size:14px}
+.strip button{font-size:12px}.strip{gap:2px}
+.cards{grid-template-columns:1fr}.seg{border-radius:14px}.seg button{padding:7px 9px;font-size:14px}
+.stack td{overflow-wrap:anywhere}
+}
+@media(max-width:380px){.fields{grid-template-columns:1fr}nav a{font-size:12px}.strip button{font-size:10px}}
+
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -83,51 +162,88 @@ html{scroll-padding-top:72px}
 
 <header class="band top">
 <div class="wrap">
-<h1>America spent $5.3 trillion on health care in 2024. Doctors' paychecks are under a tenth of it.</h1>
-<p>Trace every dollar from the people who pay it — households, employers, governments — through hospitals, clinics, pharmacies and insurers, to the workers, companies and middlemen who end up with it. Then see why the US pays roughly 1.5× what Norway and Germany do per person, and about 2× the typical rich country — and why about 85–90% of that gap is higher prices and administration, with hospital prices the biggest single piece.</p>
+<div class="eyebrow">Follow the Health Dollar &nbsp; / &nbsp; US Health Care Atlas</div>
+<h1>What did America get for <span style="color:#ff83ad">$5.7 trillion</span> in health spending?</h1>
+<p>In 2025, health care took nearly one dollar in five from the US economy. Follow that money from households, businesses and governments to the people who provide care. Then compare who needs it, how patients fare and what could change.</p>
 <div class="kpis">
-<div class="kpi"><b>$5.3T</b><span>national health spending, 2024 (+7.2%)</span></div>
-<div class="kpi"><b>$15,474</b><span>per person per year</span></div>
-<div class="kpi"><b>18.0%</b><span>of the US economy</span></div>
-<div class="kpi"><b class="hot">$26,993</b><span>average employer family premium, 2025 — worker pays $6,850</span></div>
+<div class="kpi"><b>$16,667</b><span>per person in 2025</span></div>
+<div class="kpi"><b>18.5%</b><span>of US GDP in 2025</span></div>
+<div class="kpi"><b>$1.82T</b><span>hospital care in 2025</span></div>
+<div class="kpi"><b class="hot">$28,303</b><span>average employer plan family premium in 2026</span></div>
+</div></div></header>
+<nav aria-label="Five questions"><div class="wrap">
+<a href="#funding"><b>01</b>Funding</a><a href="#recipients"><b>02</b>Recipients</a><a href="#needs"><b>03</b>Patients</a><a href="#outcomes"><b>04</b>Outcomes</a><a href="#reform"><b>05</b>Reform</a><a href="#sources">Sources</a>
+</div></nav>
+<main>
+<section class="band" id="funding"><div class="wrap">
+<div class="eyebrow">01 &nbsp; / &nbsp; Financing</div>
+<h2>Where does the money come from?</h2>
+<p>A family, an employer and the government can all help finance one insurance plan. The insurer then pays a hospital. The chart below shows who supplied the money. <a href="#recipients">Follow the payments</a> to see who paid the bills.</p>
+<div class="controls"><span class="tag meas">Reported data</span> Source tables &amp; surveys <span class="tag est">Research estimate</span> Published analyses <span class="tag">Atlas model</span> Adjustable or assumed splits</div>
+<div class="panel">
+<div class="split"><h3>US health spending by year</h3><span class="tag meas">CMS · 2019–2025</span></div>
+<p class="note">Select a year to update the figures, funding chart and recipient estimates. Bars show total spending in current dollars.</p>
+<div class="strip" id="years"></div>
+<div id="stats" class="readout" aria-live="polite"></div>
+<div id="fundBar" class="stackbar" style="height:22px" aria-hidden="true"></div>
+<div id="fundLegend" class="legend" style="margin-bottom:18px"></div>
+<details><summary>Why did the total rise?</summary>
+<div class="readout" id="growth"></div>
+<p>CMS separates medical price changes from growth after inflation. The latter includes population growth, changes in the mix and intensity of treatment and other factors. Population is already included in real growth. Price and real growth compound.</p>
+<p>In 2025 the US spent $404 billion more than in 2024. Hospitals accounted for $161 billion of that increase. A high price level compared with other countries can coexist with rapid growth in the amount of care Americans use.</p>
+<p class="note">CMS projected health spending of 20.6% of GDP in 2034. That forecast predates the latest historical revisions. <a href="https://www.cms.gov/files/document/nhe-projections-infographic.pdf">CMS projections</a></p></details>
 </div>
+<div class="grid2 space"><div class="panel"><h3>What does your family pay?</h3>
+<p class="note">The starting premium and worker share are <a href="#kff">2026 KFF family averages</a>. Other inputs are examples. Enter annual amounts in dollars. Calculations run locally in your browser.</p>
+<label for="plan">How is the plan funded?</label>
+<select id="plan"><option value="self">Self-funded employer</option><option value="insured">Fully insured employer</option></select>
+<p id="planNote" class="note space"></p>
+<div id="money" class="fields"></div>
+<label class="slider">Plan administration &amp; other overhead <b id="feeVal"></b><input aria-label="Assumed overhead percentage" id="fee" type="range" min="0" max="25" value="6"></label>
+<button class="action" id="defaults">Restore example</button>
 </div>
-</header>
-
-<section class="band">
-<div class="wrap">
-<h2>Where the money goes</h2>
-<p>Read left to right. Hover or tap any block to isolate its flows. The first three columns are official CMS accounts; the last column — who finally pockets the money — is a modeled estimate built from industry cost structures (assumptions listed below the chart).</p>
+<div class="panel"><span class="tag">Atlas model</span><h3 class="space">Your annual household budget</h3>
+<div id="budget" aria-live="polite"></div>
+<p class="note">For covered in-network care, the example applies one family deductible, then coinsurance, capped at the family maximum. Enter allowed charges before insurance. Separate drug benefits, copays and individual limits can change your bill. Premiums and uncovered costs sit outside the cap.</p>
+<h3 class="space">Where the plan budget goes</h3><div id="premRows" class="rows"></div>
+<p class="note space">An illustrative split of pooled plan costs. After overhead, 39% goes to hospitals, 33% to clinicians, 17% to retail drugs and 11% to other care. The plan pays claims across members, so your own bills can exceed your premium.</p></div></div>
+<div class="callout"><b>Income changes the picture.</b> In 2024, families with job-based coverage below 200% of the federal poverty level spent 9.6% of income on worker premiums and medical costs, versus 3.4% at or above 400%. <a href="https://www.healthsystemtracker.org/brief/how-affordability-of-health-care-varies-by-income-among-people-with-employer-coverage/">Peterson–KFF</a></div>
+</div></section>
+<section class="band paper" id="recipients"><div class="wrap">
+<div class="eyebrow">02 &nbsp; / &nbsp; The money trail</div>
+<h2>Who ultimately receives it?</h2>
+<p>Each source flows into a common total. CMS reports the spending by service. The final split among workers, suppliers and organizations uses assumptions you can inspect below.</p>
+<div class="split"><label>Accounting year &nbsp;<select id="year"></select></label><span class="tag">Final column · Atlas model</span></div>
 <div class="panel">
 <div class="controls">
 <span class="lbl">Show</span>
 <div class="seg" id="unit">
 <button aria-pressed="true" data-u="total">US total</button>
 <button aria-pressed="false" data-u="person">Per person</button>
-<button aria-pressed="false" data-u="family">Per family of 4</button>
+<button aria-pressed="false" data-u="family">4 × average</button>
 </div>
 <span class="lbl">Left column</span>
 <div class="seg" id="view">
-<button aria-pressed="true" data-v="sponsor">Who really pays</button>
-<button aria-pressed="false" data-v="payer">Who writes the check</button>
+<button aria-pressed="true" data-v="sponsor">Funding source</button>
+<button aria-pressed="false" data-v="payer">Payer</button>
 </div>
 </div>
 <div class="fig" id="flow"><svg id="sv" role="img" aria-label="Money flow diagram of US health spending"></svg><div class="tip" id="tip"></div></div>
-<p class="note">"Who really pays" = CMS sponsor accounts (households include premiums, payroll taxes and out-of-pocket; employers include their premium share). "Who writes the check" = the payer that pays the bill. Figures rounded; categories sum to $5.3T.</p>
+
+<div id="compact"><h3 id="smallTitle"></h3><div id="smallRows" class="rows"></div></div>
+<p class="note">Funding sources include household premiums, payroll taxes and out-of-pocket costs. Payers include private plans and public programs. Other insurance covers CHIP, Defense and Veterans Affairs. The four-person view multiplies a national mean by four. A family’s actual costs can differ substantially.</p>
+<details><summary>View the underlying accounts in billions</summary><div class="ledger space" id="raw"></div><p class="note space">Rounded components may differ slightly from totals. <a href="#cms">CMS accounts, 2025 data</a>. Investment includes research, structures and equipment. This chart shows aggregate totals and does not trace any one payer’s claims.</p></details>
 </div>
 
 <div class="grid2" style="margin-top:22px">
 <div class="panel">
 <h3>Who ends up with it</h3>
-<p class="note">Modeled split of the $5.3T. Tap a row for what's inside.</p>
-<div class="rows" id="recRows"></div>
+<p class="note">Atlas model · select a recipient for details.</p><div class="rows" id="recRows"></div>
 <div id="why"></div>
 </div>
 <div class="panel">
-<h3>What it buys (CMS, 2024)</h3>
-<div class="rows" id="svcRows"></div>
-<div class="callout"><b>The doctor puzzle.</b> "Physician &amp; clinical services" is $1.1T (21%), but that bill also pays clinic nurses and staff, rent, equipment, billing teams and physician-administered drugs. Physicians' own pay — across clinics and hospitals — comes to roughly <b>8%</b> of national spending in this model. US doctors do earn ~1.7× (primary care) to ~2.6× (specialists) their peers abroad, which matters, but they are one slice of the excess, not the main event.</div>
-</div>
+<h3>What it buys</h3><div class="rows" id="svcRows"></div>
+<div class="callout" id="doc"></div></div>
 </div>
 
 <details class="panel" style="margin-top:22px">
@@ -137,89 +253,61 @@ html{scroll-padding-top:72px}
 </details>
 </div>
 </section>
-
-<section class="band" style="background:var(--panel);border-block:1px solid var(--line)">
-<div class="wrap grid2">
-<div>
-<h2>Trace your family's premium</h2>
-<p>Put in your plan's annual premium. Your employer's share is still your money — economists find it comes largely out of wages you would otherwise get.</p>
-<label class="f" for="prem">Annual premium (employee + employer), $</label>
-<input type="number" id="prem" value="26993" min="0" step="100">
-<label class="f" for="mine">Your paycheck share, $</label>
-<input type="number" id="mine" value="6850" min="0" step="50">
-<p style="margin-top:16px"><span class="big" id="permo">$2,249</span><br><span class="lbl" id="permoL">per month leaves for health care, of which $571 visibly from your paycheck</span></p>
-<p class="note">Assumes ~12% kept by the insurer for admin and profit (ACA rules cap this at 15% for large-group plans) and a typical commercial spending mix: hospitals 39%, doctors &amp; clinics 33%, drugs 17% (after rebates), other 11%. Illustrative.</p>
+<section class="band" id="ownership"><div class="wrap grid2">
+<div><span class="tag est">USC Schaeffer · 2015 filings</span><h2 class="space">Follow $100 at the pharmacy</h2>
+<p>Researchers used public company accounts to estimate how a privately insured retail prescription dollar moved through the supply chain. The manufacturer received roughly $58, including $17 for production.</p>
+<div class="stackbar" id="drugBar"></div><div class="legend" id="drugLeg"></div>
+<p class="note space">Rounding leaves $1 unallocated. The study estimated about $23 in combined net profits. Brand and generic drugs differ substantially. This historical example cannot tell you the margin on a prescription today.</p></div>
+<div class="panel"><h3>Who owns the middleman?</h3><p>A company can insure a patient, manage the drug benefit and fill a prescription. Choose a parent company to trace one example.</p>
+<select id="company" aria-label="Parent company"><option>UnitedHealth Group</option><option>CVS Health</option><option>The Cigna Group</option></select><div id="chain" class="ledger space" aria-live="polite"></div>
+<p class="note space">Selected businesses in the <a href="https://www.ftc.gov/system/files/ftc_gov/pdf/pharmacy-benefit-managers-staff-report.pdf">FTC’s 2024 review</a>. A pharmacy benefit manager (PBM) negotiates drug terms for plans. Adding every affiliate’s revenue can count an internal payment twice. Consolidated accounts remove those transfers. Revenue alone tells us little about profit.</p>
+</div></div></section>
+<section class="band paper" id="needs"><div class="wrap">
+<div class="eyebrow">03 &nbsp; / &nbsp; Patients <span class="new">NEW</span></div>
+<h2>Who needs care, and why?</h2>
+<p>In 2022, the 5% of people with the highest medical expenses accounted for nearly half of spending in a national household survey. A hospital stay, a new diagnosis or ongoing treatment can move someone into this group for a year.</p>
+<div class="grid2"><div class="panel">
+<div class="split"><h3>Out of 100 people</h3><span class="tag meas">AHRQ · 2022</span></div>
+<label for="tier">Ranked by annual medical expenses</label>
+<select id="tier"><option>Highest 1%</option><option selected>Highest 5%</option><option>Highest 10%</option><option>Highest 50%</option><option>Lowest 50%</option></select>
+<div id="dots" class="dots" aria-hidden="true"></div>
+<div id="share" aria-live="polite"></div>
+<p class="note space">Each dot represents 1% of people. Groups overlap. A small bill can reflect good health or difficulty accessing care. The <a href="#meps">survey</a> covers the civilian population living outside institutions. It excludes nursing home residents and some costs in the CMS total.</p>
 </div>
-<div>
-<h3>Where your premium lands each year</h3>
-<div class="rows" id="premRows"></div>
-<p class="note" style="margin-top:12px">Private plans paid hospitals 254% of Medicare rates for the same services in 2022 (RAND), and hospital prices are the largest single piece of the US cost gap — which is a big reason employer premiums run ahead of national averages.</p>
-</div>
-</div>
-</section>
-
-<section class="band">
-<div class="wrap">
-<h2>Follow $100 at the pharmacy counter</h2>
-<p>For every $100 spent on a retail prescription under private insurance, the USC Schaeffer Center found the manufacturer receives about $58 — of which only about $17 covers making the drug. The other $41 is split among wholesalers, pharmacies, pharmacy benefit managers (PBMs) and insurers.</p>
-<div class="panel">
-<div class="stackbar" id="drugBar"></div>
-<div class="legend" id="drugLeg"></div>
-<p class="note" style="margin-top:12px">Net profit across the chain is about $23 of the $100: ~$15 to the manufacturer, ~$8 to intermediaries. Brand vs generic splits differ sharply — on generics, pharmacies and wholesalers capture much more. US retail drug spending runs about $1,126 per person versus $536 in peer countries.</p>
-</div>
-</div>
-</section>
-
-<section class="band" style="background:var(--band);color:#fff">
-<div class="wrap">
-<h2>Why the US costs so much more</h2>
-<p style="color:#c9d3ec">Short answer: <b style="color:#ff5c96">prices and paperwork, not more care — roughly 85–90% of the gap in our central estimate.</b> Americans see doctors less often and spend fewer days in hospital than people in peer countries. They pay much more per visit, per scan, per pill and per claim processed.</p>
-<div class="grid2">
-<div>
-<h3>Health spending per person, 2024</h3>
-<div class="fig" id="cmp" style="min-height:300px"><svg id="cmpS" role="img" aria-label="Per capita spending comparison"></svg></div>
-<p class="note" style="color:#c9d3ec">OECD purchasing-power dollars. Norway and Germany sit with Switzerland at about two-thirds of US spending, so "twice as expensive" is true against the typical rich country, closer to 1.5× against these two. Share of GDP: US 17.2%, Germany 12.3% (next highest), OECD average 9.3%.</p>
-</div>
-<div>
-<h3>What explains the gap with peers</h3>
-<p class="note" style="color:#c9d3ec">Commonwealth Fund estimate of the excess vs. the 12-country average</p>
-<div class="stackbar" id="exBar" style="height:64px"></div>
-<div class="legend" id="exLeg" style="color:#e8ecf7"></div>
-<p class="note" style="color:#c9d3ec;margin-top:12px"><a href="#shadow" style="color:#ff5c96">See below for an estimate of the 40%.</a> About 60% of the excess is pinned to specific causes; our estimate assigns most of the remaining 40% to hospital and service prices. Administration alone — insurers plus the billing armies at hospitals and clinics needed to deal with them — is roughly 30%.</p>
-</div>
-</div>
-</div>
-</section>
-
-<section class="band" id="shadow">
-<div class="wrap">
-<h2>Inside the 40%: most of it is still prices</h2>
-<p>The Commonwealth Fund left 40% of the gap unassigned. To size it, start from where the gap sits: KFF finds about 80% of it is hospital and outpatient care. Commonwealth already explained 35 points of that (provider admin, doctor and nurse pay, equipment). What's left of the care gap is either <b>higher prices for the same service</b> or <b>more or costlier care</b>. The one unknown is how much more care Americans actually get. Set it below; the evidence points to about +10%.</p>
-<div class="grid2">
-<div class="panel">
-<label class="f" for="qv">How much more care per person do Americans get than peers? <b id="qL">+10%</b></label>
-<input type="range" id="qv" min="0" max="25" step="1" value="10" style="width:100%;min-height:44px;accent-color:#e0115f">
-<div class="legend" style="justify-content:space-between;font-size:13px;color:var(--mute)"><span style="--c:transparent">0% · same care (JAMA)</span><span style="--c:transparent">+25% · upper bound</span></div>
-<p style="margin-top:14px"><span class="big" id="pPts">32</span> <span class="lbl">of the 40 points are higher prices</span><br><span class="lbl">Implied US price level for care: <b id="pRat">2.3×</b> peers</span></p>
-<div class="rows" id="shRows"></div>
-<p class="note" style="margin-top:10px">Hatched = estimate. The split of the price block among hospitals, drugs and other services is a judgment based on RAND price data, not a measurement.</p>
-</div>
-<div class="panel">
-<h3>Why about +10% more care?</h3>
-<p><b>Pushes it up.</b> Obesity alone is linked to roughly $385B a year in US medical spending, and US obesity rates run about twice the peer average. That alone is about 6 points of the gap at mid-range prices. Add more MRIs, CT scans and some procedures.</p>
-<p><b>Pulls it down.</b> Americans have fewer doctor visits, shorter hospital stays, and fewer doctors and hospital beds per person (Anderson et al., KFF).</p>
-<p><b>Why prices dominate.</b> Private plans pay hospitals about 254% of what Medicare pays for the same services, and 278% of the average sales price for drugs given in hospitals, versus 106% for Medicare. RAND ties the differences between hospitals mainly to market power. Commercial prices for an MRI, a hospital day or a colonoscopy run 2–3× those in peer countries (International Federation of Health Plans).</p>
-<p class="note">Method: 2024 gap of $6,915 per person (US $14,775 vs peer $7,860). The care share comes from KFF's 2021 split, and price vs volume is split at the midpoint of peer and US prices. Uncertainty: with 0–20% more care, the price share of the 40 points ranges from 26 to 40.</p>
-</div>
-</div>
-<div class="panel" style="margin-top:22px">
-<h3>The whole gap, with the 40% filled in</h3>
-<div class="stackbar" id="fullBar" style="height:60px"></div>
-<div class="legend" id="fullLeg"></div>
-</div>
-</div>
-</section>
-
+<div class="panel"><h3>What distinguishes the highest-spending 5%?</h3>
+<div id="profiles" class="seg space"><button aria-pressed="true">Health conditions</button><button aria-pressed="false">Age</button><button aria-pressed="false">Type of care</button></div>
+<div id="profile" aria-live="polite"></div>
+<p class="note space">AHRQ Medical Expenditure Panel Survey, 2022. A person can receive treatment for several conditions. A common diagnosis may have little to do with the biggest bill.</p></div></div>
+<div class="cards space">
+<div class="card"><h3>Chronic illness</h3><p>Repeated visits, prescriptions and complications can accumulate across years. Three in four adults in the highest-spending 5% had at least two priority conditions. Adding separate disease cost estimates risks counting the same stay twice.</p></div>
+<div class="card"><h3>Sudden expenses</h3><p>An injury or intensive cancer treatment can lead to a costly year at any age. Insurance spreads that risk. This year’s spending group says little about whether an individual’s treatment was avoidable.</p></div>
+<div class="card"><h3>Long-term support</h3><p>People living with dementia or disability may need help at home or in a facility. The national accounts capture paid services more broadly than this survey. Neither total describes the time family caregivers contribute without pay.</p></div>
+</div></div></section>
+<section class="band" id="outcomes"><div class="wrap">
+<div class="eyebrow">04 &nbsp; / &nbsp; Quality and access <span class="new">NEW</span></div>
+<h2>What health outcomes are we purchasing?</h2>
+<p>The US spends more per person than any country shown here. It has more avoidable hospital admissions than the OECD average, yet lower reported 30-day mortality after heart attacks and strokes. See how that comparison changes by country.</p>
+<div class="panel"><div class="split"><label>Compare the US with &nbsp;<select id="peer"></select></label><span class="tag meas">OECD · Health at a Glance 2025</span></div>
+<div class="compare" id="score" aria-live="polite"></div>
+<p class="note space" id="oLinks"></p>
+<p class="note">Bars start at zero and share a scale within each row across all countries. A dash marks missing comparable data. Spending uses 2024 purchasing-power dollars. Other indicators use the latest comparable years in the 2025 edition, which vary by measure and country.</p>
+<details><summary>How to interpret the comparisons</summary>
+<p>Preventable deaths are those that effective prevention could avert. Treatable deaths are those that timely medical care could avert. Both measures cover deaths before age 75. Avoidable admissions track selected conditions often manageable in outpatient care. Screening measures use of a service.</p>
+<p>Heart attack and ischemic stroke figures use unlinked hospital records. Deaths after transfer or discharge can be missed. Differences in risk, coding, admission criteria, social conditions and follow-up limit comparisons. These national averages cannot isolate the effect of spending.</p></details></div>
+<div class="grid2 space"><div class="panel"><h3>Who misses out on care?</h3><div class="big">6 in 100</div><p>US adults reported going without needed medical care because of cost in 2025. A lower visit count may reflect a barrier to treatment.</p><a class="note" href="https://www.cdc.gov/nchs/fastats/access-to-health-care.htm">CDC · 2025 National Health Interview Survey</a></div>
+<div class="panel"><h3>Why is the US spending figure different here?</h3><p>CMS includes investment in facilities, equipment and research. International accounts focus on current spending and use purchasing power adjustments. Publication dates and revisions also vary. Compare countries within the OECD table.</p></div></div>
+</div></section>
+<section class="band top" id="shadow"><div class="wrap">
+<h2>What explains the international spending gap?</h2>
+<p>In 2021, inpatient and outpatient care accounted for nearly 80% of the gap with wealthy peers in <a href="https://www.healthsystemtracker.org/spending/what-drives-health-spending-in-the-u-s-compared-to-other-countries/">KFF’s analysis</a>. That locates the bills. Separating the prices on those bills from the number and complexity of treatments takes more evidence.</p>
+<div class="grid2"><div><h3>What researchers could explain</h3><p>The <a href="https://www.commonwealthfund.org/publications/issue-briefs/2023/oct/high-us-health-care-spending-where-is-it-all-going">Commonwealth Fund</a> identified several contributors in 2023. About half remained uncertain.</p>
+<div id="exBar" class="stackbar"></div><div id="exLeg" class="legend"></div>
+<p class="note space">Approximate research estimates. The remaining 45% includes equipment (under 5%) and unassigned spending. These categories overlap with services such as hospital care. Avoid adding the two studies together.</p></div>
+<div><span class="tag">Atlas model</span><h3 class="space">What if the amount of care differs?</h3>
+<p>In a separate 2024 <a href="https://www.healthsystemtracker.org/spending/health-spending-u-s-compare-countries/">KFF comparison</a>, US consumption was $14,775 versus $7,860 per person. Try a different mix of volume and treatment intensity.</p>
+<label class="slider">Assumed US care volume vs. peers <output id="qL" style="float:right"></output><input type="range" style="accent-color:#ff83ad" aria-label="Assumed difference in US care volume" min="-30" max="90" value="0" id="qv"></label>
+<div id="price" aria-live="polite"></div><p class="note space">Implied price ratio = spending ratio divided by assumed volume ratio. This simple identity cannot identify actual prices, administrative waste or achievable savings. Equal volume is a starting assumption.</p>
+</div></div></div></section>
 <section class="band">
 <div class="wrap">
 <h2>Common beliefs vs. the evidence</h2>
@@ -230,32 +318,45 @@ html{scroll-padding-top:72px}
 <table class="stack">
 <thead><tr><th>Lever</th><th>United States</th><th>Germany</th><th>Norway</th></tr></thead>
 <tbody>
-<tr><td>Who pays</td><td>Thousands of private plans, plus Medicare, Medicaid, VA, out-of-pocket</td><td>Statutory non-profit sickness funds (Krankenkassen) funded by income-based contributions; ~10% opt for private insurance</td><td>Tax-financed national system (single payer)</td></tr>
-<tr><td>How prices are set</td><td>Negotiated separately by every insurer with every provider; same MRI can vary severalfold by plan</td><td>Uniform fee schedules and hospital DRG rates — all sickness funds pay the same price</td><td>State-owned regional health authorities run hospitals on budgets and activity-based funding</td></tr>
-<tr><td>Drug prices</td><td>Manufacturer list prices, then confidential PBM rebates; Medicare negotiation only began recently for a few drugs</td><td>New drugs get a benefit assessment and a negotiated price after year one (AMNOG)</td><td>National tendering and price caps tied to the cheapest comparable European prices</td></tr>
+<tr><td>Who pays</td><td>Thousands of private plans, plus Medicare, Medicaid, VA, out-of-pocket</td><td>Statutory non-profit sickness funds (Krankenkassen) funded by income-based contributions; ~10% opt for private insurance</td><td>Tax-financed system with regional and municipal responsibilities</td></tr>
+<tr><td>How prices are set</td><td>Public fee schedules and negotiated commercial rates</td><td>Collective fee schedules and hospital case rates with regional variation</td><td>State-owned regional health authorities run hospitals on budgets and activity-based funding</td></tr>
+<tr><td>Drug prices</td><td>Manufacturer list prices, then confidential PBM rebates; Medicare negotiation only began recently for a few drugs</td><td>New drugs get a benefit assessment and a negotiated price after an initial period (AMNOG)</td><td>National tendering and price caps tied to the cheapest comparable European prices</td></tr>
 <tr><td>Admin burden</td><td>Claims, prior authorizations, coding and denials across many rulebooks</td><td>Few rulebooks, standard claims</td><td>Minimal billing between government entities</td></tr>
-<tr><td>Patient costs</td><td>Deductibles and coinsurance; ~11% of spending is out-of-pocket</td><td>Small co-pays with an annual cap tied to income</td><td>Modest co-pays with a low annual ceiling (frikort)</td></tr>
+<tr><td>Patient costs</td><td>Deductibles and coinsurance; ~10% of spending is out-of-pocket</td><td>Small co-pays with an annual cap tied to income</td><td>Modest co-pays with a low annual ceiling (frikort)</td></tr>
 <tr><td>Coverage</td><td>~92% insured</td><td>Universal (mandatory)</td><td>Universal</td></tr>
 </tbody></table>
 </div>
-<p class="note" style="margin-top:12px">The common thread: one set of prices, or very few, set with real buying power. Fragmented negotiation, hospital consolidation, and the administrative cost of many payers are what the US pays for instead. Outcomes don't buy it back — in the JAMA comparison of 11 rich countries, US life expectancy was the lowest (78.8 vs 81.7 average, 2016 data).</p>
 </div>
 </section>
 
 <section class="band" id="incentives" style="background:var(--panel);border-block:1px solid var(--line)">
 <div class="wrap">
-<h2>Where the system pays off for sellers, not patients</h2>
-<p>A caution about "for-profit" first: most US hospitals are non-profits, and they behave much the same. The common problem is less ownership than <b>incentives</b>. Fee-for-service pays for volume. Fragmented payers mean every price is negotiated, so whoever has more market power sets it. And complexity itself becomes a business. Below are the mechanisms with the strongest evidence that money flows to sellers without better care for patients, each with what the industry says in response.</p>
-<div class="cards" id="incCards"></div>
-<p class="note" style="margin-top:14px">To be fair to the system: the US leads in getting new drugs and devices to market, often has shorter waits for specialists and elective surgery than Norway, Germany or Canada, and has strong survival rates for several cancers. High prices partly fund that. The question is how much of the premium buys innovation and how much buys market power and paperwork.</p>
+<h2>Where financial incentives affect care</h2><p>Market power, payment rules and ownership can change prices and access. These studies cover different periods and populations. Their dollar estimates cannot be added together.</p><div class="cards" id="incCards"></div>
 </div>
 </section>
 
-<section class="band" id="reform">
+<section class="band paper" id="reform"><div class="wrap">
+<div class="eyebrow">05 &nbsp; / &nbsp; Policy choices <span class="new">NEW</span></div>
+<h2>How could we improve outcomes at lower cost?</h2>
+<p>Test changes to prices, insurance expenses and access. Then decide which patient outcomes would tell you whether the change worked. The examples use the 2025 US accounts throughout.</p>
+<div class="cards space">
+<div class="card"><h3>Prevent complications</h3><p>The <a href="https://www.cdc.gov/diabetes-prevention/programs/what-is-the-national-dpp.html">Diabetes Prevention Program trial</a> found a 58% relative decrease in new type 2 diabetes among high-risk adults in its lifestyle intervention. Funding outreach and coaching costs money now.</p><b>Track</b> participation, new diagnoses and longer-term cost per participant.</div>
+<div class="card"><h3>Pay for comparable care</h3><p>Align payments for selected services that can safely move between outpatient settings. Protect essential emergency capacity and account for differences in patient complexity.</p><b>Track</b> patient bills, travel time, complications and rural service closures.</div>
+<div class="card"><h3>Simplify the paperwork</h3><p>Standardize claims and prior authorization. Retain targeted reviews of questionable bills and low-value services. Savings depend on actual staff time freed and implementation costs.</p><b>Track</b> time to treatment, overturned denials, billing hours and improper payments.</div></div>
+<div class="grid2 space">
+<div class="panel"><div class="split"><h3>Build a reform scenario</h3><span class="tag">Atlas model</span></div>
+<label>Starting point &nbsp;<select id="preset"><option>Current spending</option><option>Lower prices</option><option>Expand access</option><option>Combined changes</option><option disabled>Custom</option></select></label>
+<div id="levers"></div><button class="action" id="clear">Reset to 2025</button></div>
+<div class="panel"><h3>Annual change from 2025</h3><div id="impact" aria-live="polite"></div>
+<details class="space"><summary>Calculation and limits</summary><p>All figures are billions of dollars unless marked otherwise. Apply price cuts to hospital care ($1,817.7B) and retail prescriptions ($523.8B). Reduce insurance nonmedical expenses ($326.7B) separately. These include overhead, taxes and margins. Hospital administration and drugs supplied in hospitals stay within the hospital category.</p>
+<p>Apply the assumed use change to personal health care ($4,921B) after price cuts. Add new program costs and annual transition spending. All other spending stays fixed. Prevention earns no automatic savings. Use the utilization slider to test a possible future change.</p>
+<p>The financing transfer shifts existing private bills to the federal budget. The hospital revenue line combines the rate cut with the uniform change in use. For illustration, other net changes are divided using the 2025 federal sponsor share. The household example spreads private-sector changes equally per resident with full pass-through, before any new taxes. Actual incidence depends on eligibility, wages, taxes, benefits and contracts.</p>
+<p>These calculations omit capacity constraints, price responses and distributional effects. Presets illustrate assumptions and do not estimate any particular law or country’s system.</p></details>
+</div></div></div></section>
+<section class="band" id="studies">
 <div class="wrap">
 <h2>What would reform save? The estimates disagree, and here's why</h2>
-<p>Most estimates of a single-payer system find national spending would fall, because the levers are the same ones this page identifies: paying hospitals Medicare-level prices, negotiating drug prices, and stripping out billing complexity. They disagree mainly on two assumptions: <b>what providers get paid</b>, and <b>how much more care people use</b> once cost-sharing disappears.</p>
-<div class="panel scroll">
+<p>These studies use different policies, time horizons and assumptions. A reduction in national costs can occur alongside an increase in federal spending when taxes replace private premiums.</p><div class="panel scroll">
 <table class="stack">
 <thead><tr><th>Study</th><th>What it modeled</th><th>Effect on national health spending</th><th>Key assumption / caveat</th></tr></thead>
 <tbody id="refRows"></tbody>
@@ -264,9 +365,7 @@ html{scroll-padding-top:72px}
 <div class="grid2" style="margin-top:22px">
 <div class="panel">
 <h3>Read the range this way</h3>
-<p>The savings case rests on prices and admin. Medicare-level rates alone cut hospital payments sharply, since private plans pay about 254% of Medicare. The cost case rests on behavior: free care raises use, and hospitals paid Medicare rates may cut capacity, which pushes payments back up.</p>
-<p>Germany shows a middle path: many non-profit insurers paying one uniform price schedule. That captures much of the price and admin savings without a single government payer.</p>
-</div>
+<p>Lower payment rates can reduce costs but may also limit capacity. Reducing cost sharing can increase access and spending. Compare the effects on care alongside the budget totals.</p></div>
 <div class="panel">
 <h3>Smaller levers that target the same leaks</h3>
 <p><b>Site-neutral payment</b>: pay the same for a visit whether or not a hospital owns the clinic. <b>Merger enforcement</b>, including for small physician-practice deals. <b>Medicare Advantage</b> coding and selection fixes. <b>PBM reform</b>: delink pay from list prices and ban steering to their own pharmacies. <b>All-payer or capped hospital rates</b>, like Maryland's or a cap tied to Medicare. <b>Enforceable charity-care standards</b> for tax-exempt hospitals.</p>
@@ -274,14 +373,15 @@ html{scroll-padding-top:72px}
 </div>
 </div>
 </section>
-
-<footer class="band" style="border-top:1px solid var(--line)">
-<div class="wrap">
-<h3>Sources</h3>
+</main><footer class="band" id="sources"><div class="wrap">
+<h2>Sources and methods</h2><p>Updated December 2026. Dates refer to the data year unless a publication or survey edition is specified. Controls affect only the section where they appear, except that the two national account selectors are linked.</p>
 <ul class="src">
-<li><a href="https://www.cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data/nhe-fact-sheet">CMS National Health Expenditure Fact Sheet, 2024</a> and <a href="https://www.cms.gov/files/document/highlights.pdf">NHE 2024 Highlights</a></li>
-<li><a href="https://www.ama-assn.org/system/files/prp-national-health-expenditures-increased-healthcare-utilization.pdf">AMA Policy Research Perspective on 2024 NHE (sponsors, insurer net cost)</a></li>
-<li><a href="https://www.kff.org/health-costs/report/2025-employer-health-benefits-survey/">KFF 2025 Employer Health Benefits Survey</a></li>
+<li id="cms"><a href="https://www.healthaffairs.org/doi/10.1377/hlthaff.2026.01637">CMS National Health Expenditure Accounts team · 2025 results, exhibits 1, 2, 3 and 5</a>. The revised 2024 figures include $240.5B in investment and $227.3B in other health insurance. Earlier releases differ.</li>
+<li><a href="https://www.cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data/nhe-fact-sheet">CMS historical spending and projections</a></li>
+<li id="kff"><a href="https://files.kff.org/attachment/Employer-Health-Benefits-Survey-2026-Annual-Survey-Summary-of-Findings.pdf">KFF 2026 Employer Health Benefits Survey</a> · <a href="https://www.cms.gov/CCIIO/Resources/Files/Downloads/mlr-qna-04202012.pdf">CMS guidance on self-funding</a> · <a href="https://www.cms.gov/marketplace/private-health-insurance/medical-loss-ratio">Medical loss ratios</a></li>
+<li id="meps"><a href="https://meps.ahrq.gov/data_files/publications/st560/stat560.pdf">AHRQ Statistical Brief 560 · MEPS figures 1, 3, 5, 7 and 8</a></li>
+<li><a href="https://www.oecd.org/en/publications/health-at-a-glance-2025_15a55280-en.html">OECD Health at a Glance 2025</a> · country notes linked within the dashboard</li>
+<li><a href="https://www.healthsystemtracker.org/spending/how-do-healthcare-prices-and-use-in-the-u-s-compare-to-other-countries/">Peterson–KFF · prices and use of care across countries</a></li>
 <li><a href="https://schaeffer.usc.edu/research/new-report-documents-the-flow-of-money-through-the-pharmaceutical-distribution-chain/">USC Schaeffer Center — Flow of money through the pharmaceutical distribution system</a></li>
 <li><a href="https://commonwealthfund.org/publications/issue-briefs/2023/oct/high-us-health-care-spending-where-is-it-all-going">Commonwealth Fund — High U.S. health care spending: where is it all going? (2023)</a></li>
 <li><a href="https://www.oecd.org/en/publications/2025/11/health-at-a-glance-2025_a894f72e/full-report/health-expenditure-per-capita_affe6b0a.html">OECD Health at a Glance 2025 — per capita spending</a> and <a href="https://www.oecd.org/en/publications/health-at-a-glance-2025_8f9e3f98-en/full-report/health-expenditure-in-relation-to-gdp_6e4c2773">share of GDP</a></li>
@@ -301,29 +401,35 @@ html{scroll-padding-top:72px}
 <li><a href="https://www.healthaffairs.org/do/10.1377/forefront.20210210.190243/full/">Health Affairs Forefront — CBO's single-payer analysis</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6961869">Cai et al. 2020 — review of 22 single-payer cost analyses</a></li>
 <li><a href="https://www.healthaffairs.org/content/briefs/administrative-waste-excess-health-spending">Health Affairs Research Brief — administrative waste</a></li>
 </ul>
-<p class="note">Last column of the flow chart and the premium tracer are illustrative models. Built November 2026 using 2024 CMS data (latest available).</p>
-</div>
+<a href="#funding">Back to funding ↑</a></div>
 </footer>
 
 <script>
 {
-const TOTAL=5300, PER=15474;
-const SPONSOR=[["Federal government",1652],["Households",1459],["Employers",967],["State & local govt",860],["Other private",362]];
-const PAYER=[["Private insurance",1640],["Medicare",1110],["Medicaid",932],["Out-of-pocket",557],["Other programs & public health",590],["Investment & research",471]];
-const SVC=[
- ["Hospitals",1635,"#3a6fd8"],["Doctors & clinics",1110,"#00a3a3"],["Retail prescription drugs",467,"#e0115f"],
- ["Nursing, home & residential care",710,"#7b5cd6"],["Dental & other professionals",374,"#2f9e5b"],["Medical products",215,"#d98a00"],
- ["Insurer overhead & profit",306,"#c2410c"],["Public health, research & gov't admin",483,"#7a879e"]];
+// CMS NHE team, exhibits 1, 2, 3 and 5. Billions of current dollars, except per capita and percentages.
+// Stats: NHE, per capita, GDP share, nominal growth, price growth, real growth, population growth.
+const accounts=[{"year":2019,"stats":[3806,11491,17.7,4.6,1,3.6,0.6],"sponsors":[1109.2,1092.1,721.6,615.3,267.9],"payers":[1179.2,804.4,615.4,421.1,442.6,145,198.3],"services":[1189.3,781.7,333.7,498.7,256.3,145.1,245.7,355.4]},
+{"year":2020,"stats":[4206.8,12646,19.7,10.5,2.9,7.4,0.4],"sponsors":[1512.1,1105.5,712.6,609.8,266.8],"payers":[1183.2,833.9,672.5,413.7,746.6,157,199.9],"services":[1259.5,837.2,345.5,548,259.8,155.7,309.1,491.9]},
+{"year":2021,"stats":[4378.8,13144,18.4,4.1,1.6,2.4,0.1],"sponsors":[1485.9,1183.8,770.2,649.6,289.3],"payers":[1258.8,896.6,738.5,458.9,642.2,166.2,217.6],"services":[1319.1,904.9,366.4,550.1,303.1,178,275.7,481.5]},
+{"year":2022,"stats":[4585.9,13690,17.6,4.7,3.1,1.6,0.6],"sponsors":[1514.9,1281.7,824.7,686.1,278.6],"payers":[1348.2,954.4,810.4,493.8,576.8,179,223.4],"services":[1357.5,957.3,391.5,594.7,314.2,191.9,296.5,482.4]},
+{"year":2023,"stats":[4910.1,14540,17.6,7.1,2.8,4.1,0.8],"sponsors":[1571.7,1361.8,904.3,761.7,310.7],"payers":[1488.3,1038.7,874.2,527,548.3,200.6,233],"services":[1501.1,1028.6,429.9,648.1,340.3,204.3,314.7,443.2]},
+{"year":2024,"stats":[5307.6,15569,18.1,8.1,2.5,5.5,0.9],"sponsors":[1679.5,1450.1,973,860.2,344.7],"payers":[1632.3,1125.2,939.8,556,586.6,227.3,240.5],"services":[1656.7,1122.5,475.2,711.6,361.7,213.9,313.9,452]},
+{"year":2025,"stats":[5711.6,16667,18.5,7.6,2.3,5.2,0.5],"sponsors":[1831.9,1533.5,1041.4,933.7,371],"payers":[1766,1218.2,1030.2,588.4,614,244.5,250.3],"services":[1817.7,1203.6,523.8,771.6,380.8,223.5,326.7,463.9]}];
+let TOTAL,PER,SPONSOR,PAYER,SVC,recTot;
+const sponsors=['Federal government','Households','Private businesses','State & local govt','Other private'];
+const payers=['Private insurance','Medicare','Medicaid','Out of pocket','Other programs & public health','CHIP, Defense & VA','Investment'];
+const services=['Hospitals','Doctors & clinics','Retail prescriptions','Home, nursing & other care','Dental & other professionals','Other medical products','Insurance overhead & margins','Public health, admin & investment'];
+const colors=['#3a6fd8','#008a85','#d9145a','#7b5cd6','#218564','#c77900','#c2410c','#7a879e'];
 const REC=[
  ["Nurses, techs & care staff","Hospital and clinic nurses, aides, therapists, technicians, dental staff and long-term-care workers. The largest single destination: health care employs ~1 in 9 US workers."],
- ["Physicians","Salaries and practice income of doctors, whether employed by hospitals or in private practice. Roughly 8% of the total."],
+ ["Physicians","Salaries and practice income of doctors, whether employed by hospitals or in private practice."],
  ["Drug & device makers","Manufacturer revenue for retail drugs, hospital and physician-administered drugs, implants, supplies and equipment. Includes R&D, marketing and profit."],
- ["Pharmacy middlemen","Wholesalers, retail and mail-order pharmacies, and PBMs. Captures most of the $41 of every retail-drug $100 that doesn't reach the manufacturer."],
- ["Insurers","Private insurers' administration, taxes, fees and profit (CMS 'net cost of insurance', $306B) plus the insurer slice of the drug chain."],
- ["Provider billing & admin","Coding, claims, prior-authorization staff, revenue-cycle vendors, executives and back office at hospitals, clinics and care homes. The mirror image of insurer complexity."],
+ ["Drug & supply distributors","Medical product distributors, wholesalers, retail and mail-order pharmacies, and PBMs. Captures most of the $41 of every retail-drug $100 that doesn't reach the manufacturer."],
+ ["Insurers","Private insurers' administration, taxes, fees and profit plus the insurer slice of the drug chain."],
+ ["Provider billing & admin","Coding, claims, prior-authorization staff, revenue-cycle vendors, executives and back office at hospitals, clinics and care homes. Some of this work supports quality reporting and routine management."],
  ["Buildings, equipment & overhead","Capital, depreciation, rent, IT, utilities, interest and other operating costs."],
  ["Provider margins","Operating profit or surplus of hospitals, practices, nursing homes and other providers (including non-profit surpluses)."],
- ["Public health, research & gov't","Public health departments, medical research, new facilities, and the cost of running Medicare, Medicaid and other programs."]];
+ ["Public health, investment & govt","Public health departments, medical research, new facilities, and the cost of running Medicare, Medicaid and other programs."]];
 const RC=["#0b1f4b","#e0115f","#3a6fd8","#d98a00","#c2410c","#7b5cd6","#7a879e","#2f9e5b","#00a3a3"];
 // service -> recipient shares (index into REC)
 const ALLOC=[
@@ -342,18 +448,16 @@ const fmt=v=>{
  let x=v/TOTAL*PER*(unit==="family"?4:1);
  return "$"+Math.round(x).toLocaleString("en-US");
 };
-const recTot=REC.map((_,i)=>SVC.reduce((s,sv,j)=>s+sv[1]*(ALLOC[j][i]||0),0));
-
 const sv=$("sv"),tip=$("tip"),fig=$("flow");
 function draw(){
- const W=sv.clientWidth,H=sv.clientHeight,narrow=W<640;
+ if(!sv.clientWidth)return; const W=sv.clientWidth,H=sv.clientHeight,narrow=W<640;
  const left=view==="sponsor"?SPONSOR:PAYER;
- const cols=[left.map((d,i)=>({id:"L"+i,n:d[0],v:d[1],c:"#5d7bb5"})),[{id:"P",n:"The $5.3T pot",v:TOTAL,c:"#0b1f4b"}],
+ const cols=[left.map((d,i)=>({id:"L"+i,n:d[0],v:d[1],c:"#5d7bb5"})),[{id:"P",n:"US total",v:TOTAL,c:"#0b1f4b"}],
   SVC.map((d,i)=>({id:"S"+i,n:d[0],v:d[1],c:d[2]})),REC.map((d,i)=>({id:"R"+i,n:d[0],v:recTot[i],c:RC[i]}))];
  const top=24,bot=6,gap=narrow?5:8,nw=narrow?10:14;
  const k=Math.min(...cols.map(c=>(H-top-bot-gap*(c.length-1))/TOTAL));
  const lw=narrow?0.30:0.24;
- const xs=narrow?[0,W*.30,W*.42,W-nw]:[W*.0,W*lw,W*.47,W-nw];
+ const xs=narrow?[0,W*.30,W*.42,W-nw]:[W*.0,W*lw,W*.42,W-nw];
  xs[0]=narrow?2:2;
  const nodes={};
  cols.forEach((c,ci)=>{const used=c.reduce((s,n)=>s+n.v*k,0)+gap*(c.length-1);let y=top+(H-top-bot-used)/2;
@@ -393,12 +497,17 @@ function draw(){
 }
 const ro=new ResizeObserver(draw);ro.observe(sv);
 
-function rows(el,data,max,click){el.innerHTML=data.map((d,i)=>`<div class="row" data-i="${i}" tabindex="0" role="button"><span class="nm">${d.n}</span><span class="bar"><i style="width:${(d.v/max*100).toFixed(1)}%;background:${d.c}"></i></span><span class="n">${d.f}</span></div>`).join("");
+function rows(el,data,max,click){el.innerHTML=data.map((d,i)=>`<div class="row" data-i="${i}" ${click?'tabindex="0" role="button"':""}><span class="nm">${d.n}</span><span class="bar"><i style="width:${(d.v/max*100).toFixed(1)}%;background:${d.c}"></i></span><span class="n">${d.f}</span></div>`).join("");
  if(click)el.querySelectorAll(".row").forEach(r=>{const go=()=>click(+r.dataset.i);r.onclick=go;r.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}})}
 function pick(i,setFocus=true){document.querySelectorAll("#recRows .row").forEach(r=>r.classList.toggle("on",+r.dataset.i===i));
  $("why").innerHTML=`<b>${REC[i][0]} — ${fmt(recTot[i])} (${(recTot[i]/TOTAL*100).toFixed(0)}%)</b><br>${REC[i][1]}`;
  if(setFocus){focus="R"+i;draw()}}
 function lists(){
+ const left=view==='sponsor'?SPONSOR:PAYER;
+ $('smallTitle').textContent=view==='sponsor'?'Funding sources':'Payers';
+ rows($('smallRows'),left.map(([n,v,c])=>({n,v,c,f:fmt(v)})),Math.max(...left.map(d=>d[1])));
+ $('raw').innerHTML=ledger([...left,...SVC,['National total',TOTAL]].map(([n,v])=>[n,'$'+v.toFixed(1)+'B']));
+ 
  const ord=REC.map((r,i)=>({n:r[0],v:recTot[i],c:RC[i],i})).sort((a,b)=>b.v-a.v);
  rows($("recRows"),ord.map(d=>({...d,f:fmt(d.v)})),ord[0].v,j=>pick(ord[j].i));
  document.querySelectorAll("#recRows .row").forEach((r,j)=>r.dataset.i=ord[j].i);
@@ -406,23 +515,79 @@ function lists(){
  rows($("svcRows"),SVC.map(d=>({n:d[0],v:d[1],c:d[2],f:fmt(d[1])})),SVC[0][1]);
  pick(recTot.indexOf(Math.max(...recTot)),false);
 }
-function seg(id,cb){$(id).querySelectorAll("button").forEach(b=>b.onclick=()=>{$(id).querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));cb(b);draw();lists()})}
+function seg(id,cb){$(id).querySelectorAll("button").forEach(b=>b.onclick=()=>{$(id).querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));cb(b);focus=null;draw();lists()})}
 seg("unit",b=>unit=b.dataset.u);seg("view",b=>{view=b.dataset.v;focus=null});
-lists();
 
-$("asmp").innerHTML="<thead><tr><th>Category</th><th>Assumed split</th></tr></thead><tbody>"+SVC.map((s,j)=>`<tr><td>${s[0]} (${"$"+s[1]+"B"})</td><td>${Object.entries(ALLOC[j]).map(([r,f])=>REC[r][0]+" "+Math.round(f*100)+"%").join(" · ")}</td></tr>`).join("")+"</tbody>";
+const usd=v=>'$'+Math.round(v).toLocaleString('en-US');
+const metrics=items=>items.map(([v,n])=>'<div><strong>'+v+'</strong>'+n+'</div>').join('');
+const ledger=items=>items.map(([n,v])=>'<div><span>'+n+'</span><strong>'+v+'</strong></div>').join('');
+const track=(width,color='var(--teal)')=>'<div class="track"><i style="width:'+width+'%;background:'+color+'"></i></div>';
+const press=(el,i)=>el.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+$('years').innerHTML=accounts.map(a=>'<button title="'+a.year+' · $'+a.stats[0]+'B"><div style="display:flex;align-items:flex-end;height:68px"><i style="height:'+a.stats[0]/95+'px"></i></div>'+a.year+'</button>').join('');
+$('year').innerHTML=accounts.map(a=>'<option>'+a.year+'</option>').join('');
+function refreshYear(i){
+ const a=accounts[i]; [TOTAL,PER]=a.stats;
+ const join=(names,values)=>names.map((n,j)=>[n,values[j],colors[j]]);
+ SPONSOR=join(sponsors,a.sponsors);PAYER=join(payers,a.payers);SVC=join(services,a.services);
+ recTot=REC.map((_,r)=>SVC.reduce((s,sv,j)=>s+sv[1]*(ALLOC[j][r]||0),0));
+ press($('years'),i);$('year').selectedIndex=i;
+ $('stats').innerHTML=metrics([['$'+TOTAL.toLocaleString('en-US')+'B',a.year+' national total'],[usd(PER),'Per person'],[a.stats[2]+'%','Share of GDP'],['+'+a.stats[3]+'%','Annual growth']]);
+ $('fundBar').innerHTML=SPONSOR.map(([n,v,c])=>'<div style="flex:'+v+';background:'+c+'"></div>').join('');
+ $('fundLegend').innerHTML=SPONSOR.map(([n,v,c])=>'<span style="--c:'+c+'">'+n+' <b>'+(v/TOTAL*100).toFixed(1)+'%</b></span>').join('');
+ $('growth').innerHTML=metrics([[a.stats[4]+'%','Price growth'],[a.stats[5]+'%','Real spending growth'],[a.stats[6]+'%','Population growth']]);
+ $('doc').textContent='Physicians receive an estimated '+(100*recTot[1]/TOTAL).toFixed(1)+'% of spending in this model. The larger clinical services category also covers staff, supplies and overhead. The model assigns 30% of clinical and 6% of hospital spending to physicians.';
+ focus=null;draw();lists();
+ $("asmp").innerHTML="<thead><tr><th>Category</th><th>Assumed split</th></tr></thead><tbody>"+SVC.map((s,j)=>`<tr><td>${s[0]} (${"$"+s[1]+"B"})</td><td>${Object.entries(ALLOC[j]).map(([r,f])=>REC[r][0]+" "+Math.round(f*100)+"%").join(" · ")}</td></tr>`).join("")+"</tbody>";
 $("asmp").classList.add("stack");
 
-// premium tracer
-const MIX=[[0,.39],[1,.33],[2,.17],[4,.11]];
-function prem(){const P=Math.max(0,+$("prem").value||0),M=Math.max(0,+$("mine").value||0);
- const out=REC.map(()=>0);out[4]+=P*.12;const med=P*.88;
- MIX.forEach(([j,f])=>Object.entries(ALLOC[j]).forEach(([r,s])=>out[r]+=med*f*s));
- const d=out.map((v,i)=>({n:REC[i][0],v,c:RC[i]})).filter(x=>x.v>0.5).sort((a,b)=>b.v-a.v);
- rows($("premRows"),d.map(x=>({...x,f:"$"+Math.round(x.v).toLocaleString("en-US")})),d[0]?.v||1);
- $("permo").textContent="$"+Math.round(P/12).toLocaleString("en-US");
- $("permoL").textContent=`per month leaves for health care, of which $${Math.round(M/12).toLocaleString("en-US")} visibly from your paycheck`;}
-$("prem").oninput=prem;$("mine").oninput=prem;prem();
+}
+$('years').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>refreshYear(i));
+$('year').onchange=e=>refreshYear(e.target.selectedIndex);
+refreshYear(6);
+
+// Household scenarios
+const fields=[['prem','Total plan cost',28303],['mine','Worker contribution',7471],['income','Household income',100000],['allowed','Allowed charges',8000],['ded','Deductible',2500],['coins','Coinsurance (%)',20],['maxpay','Out-of-pocket limit',9000],['extra','Uncovered care',0],['tax','Health taxes you allocate',0]];
+$('money').innerHTML=fields.map(([id,n,v])=>'<label>'+n+'<input id="'+id+'" type="number" min="0" max="'+(id==='coins'?100:99999999)+'" step="any" value="'+v+'"></label>').join('');
+function family(){
+ const [p,m,inc,c,d,r,cap,e,t]=fields.map(([id])=>+$(id).value);
+ const self=$('plan').value==='self',fee=+$('fee').value;
+ $('feeVal').textContent=fee+'%';
+ $('planNote').textContent=self?'The employer funds claims and may hire an administrator. Enter premium-equivalent plan costs. KFF found 71% of covered workers in self-funded plans in 2026. ACA medical loss ratio rules exclude these plans.':'The insurer takes claims risk. ACA medical loss ratio rules generally require large-group insurers to spend 85% of adjusted premium revenue on care and quality improvement across the applicable market. The slider is an illustration.';
+ if(fields.some(([id])=>!$(id).value||!$(id).validity.valid)||m>p||!inc){
+ $('budget').textContent=m>p?'Worker contribution cannot exceed total plan cost.':!inc?'Enter a positive income.':'Complete each field with a nonnegative amount. Coinsurance must be 0–100%.';$('premRows').innerHTML='';return;
+ }
+ const paid=Math.min(cap,Math.min(c,d)+Math.max(0,c-d)*r/100),direct=m+paid+e;
+ $('budget').innerHTML='<div class="readout">'+metrics([[usd(direct),'Direct annual spending'],[(direct/inc*100).toFixed(1)+'%','Share of income']])+'</div><div class="ledger">'+ledger([['Direct monthly average',usd(direct/12)],['Covered cost sharing',usd(paid)],['Employer contribution',usd(p-m)],['Plan cost + cost sharing + uncovered care + allocated taxes',usd(p+paid+e+t)]])+'</div><p class="note space">Direct spending includes the worker contribution, cost sharing and uncovered care. Only enter health taxes outside these amounts. The employer contribution counts once in the combined figure.</p><h3 class="space">Other possible years</h3><div class="ledger">'+ledger([['No covered claims',usd(m+e)],['At the family limit',usd(m+cap+e)]])+'</div>';
+ let amounts=[['Hospitals',39],['Clinicians',33],['Retail drugs',17],['Other care',11]].map(([n,x])=>[n,p*(1-fee/100)*x/100]);
+ amounts.push([self?'Plan overhead':'Insurer overhead & margin',p*fee/100]);
+ rows($('premRows'),amounts.map(([n,v],i)=>({n,v,f:usd(v),c:colors[i]})),p||1);
+}
+$('money').oninput=$('fee').oninput=family;
+$('plan').onchange=()=>{$('fee').value=$('plan').selectedIndex?12:6;family()};
+$('defaults').onclick=()=>{fields.forEach(([id,n,v])=>$(id).value=v);$('plan').selectedIndex=0;$('plan').onchange()};
+family();
+$('company').onchange=()=>{
+ const chain=[['UnitedHealthcare','Optum Rx','Optum Specialty'],['Aetna','CVS Caremark','CVS Specialty'],['Cigna Healthcare','Express Scripts','Accredo']][$('company').selectedIndex];
+ $('chain').innerHTML=ledger(['Insurance','PBM','Specialty pharmacy'].map((n,i)=>[n,chain[i]]));
+};$('company').onchange();
+$('tier').onchange=()=>{
+ const i=$('tier').selectedIndex,n=[1,5,10,50,50][i],v=[21.7,49.7,65.9,97.2,2.8][i];
+ $('dots').innerHTML=Array.from({length:100},(_,k)=>'<i class="'+((i===4?k>=50:k<n)?'lit':'')+'"></i>').join('');
+ $('share').innerHTML='<div class="big">'+v+'%</div><p>of surveyed expenses went to the '+$('tier').value.toLowerCase()+' of spenders.</p>'+track(v,'var(--accent)');
+};$('tier').onchange();
+function pair(name,a,b,max,unit='',note=''){
+ const cell=(v,c)=>'<div>'+(v===null?'—':'<b>'+v.toLocaleString('en-US')+unit+'</b>'+track(v*100/max,c))+'</div>';
+ return '<div>'+name+'<small>'+note+'</small></div>'+cell(a,'var(--accent)')+cell(b,'var(--teal)');
+}
+function profile(i){
+ press($('profiles'),i);
+ const sets=[
+ [['High blood pressure',42.9,18.7],['High cholesterol',35.6,14.6],['Muscle or back pain',30.6,12.2],['Diabetes',25.6,7.9],['Injury',24.4,9],['Anxiety',19.4,8.4],['Cancer',18.3,5.3],['Arthritis',18.1,5.1]],
+ [['Under 18',4.9,21.6],['18–44',21.7,35.6],['45–64',32.9,24.6],['65 and older',40.5,18.1]],
+ [['Outpatient care',32.5,42.2],['Hospital stays',27.9,18.1],['Prescriptions',27.8,23.8],['Home health',7.4,5],['Dental & other',4.3,10.9]]];
+ $('profile').innerHTML='<p class="note space">'+['Share treated for each condition','Age distribution within each group','Share of each group’s expenses'][i]+' · bars run from 0 to 50%</p><div class="compare"><div></div><div><b>Top 5%</b></div><div><b>All people</b></div>'+sets[i].map(([n,a,b])=>pair(n,a,b,50,'%')).join('')+'</div>';
+}
+$('profiles').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>profile(i));profile(0);
 
 // drug $100
 const DR=[["Making the drug",17,"#0b1f4b"],["Manufacturer R&D, marketing, profit",41,"#e0115f"],["Wholesalers, pharmacies, PBMs, insurers",41,"#d98a00"]];
@@ -430,25 +595,59 @@ $("drugBar").innerHTML=DR.map(d=>`<div style="flex:${d[1]};background:${d[2]}">$
 $("drugLeg").innerHTML=DR.map(d=>`<span style="--c:${d[2]}">${d[0]} — $${d[1]}</span>`).join("");
 
 // excess
-const EX=[["Insurer admin",15,"#ff5c96"],["Provider admin",15,"#c2410c"],["Drug prices",10,"#d98a00"],["Physician pay",10,"#4fb3e8"],["Nurse pay",5,"#00a3a3"],["Equipment",4,"#7b5cd6"],["Violence-related",1,"#9aa6c4"],["Not broken down (see next section)",40,"#2c3e6e"]];
+const EX=[["Insurer admin",15,"#bb1a51"],["Provider admin",15,"#c2410c"],["Drug prices",10,"#a55b00"],["Physician pay",10,"#2368ae"],["Nurse pay",5,"#00a3a3"],["Equipment and unresolved factors",45,"#2c3e6e"]];
 $("exBar").innerHTML=EX.map(d=>`<div style="flex:${d[1]};background:${d[2]}">${d[1]>=10?d[1]+"%":""}</div>`).join("");
 $("exLeg").innerHTML=EX.map(d=>`<span style="--c:${d[2]}">${d[0]} ~${d[1]}%</span>`).join("");
 
-// shadow estimate
-const SG=6915,SC=SG*4531/5683,SP=2969*7860/6514,SU=SP+SC,SR=SC-0.35*SG;
-const hat=c=>`repeating-linear-gradient(135deg,${c} 0 7px,color-mix(in srgb,${c} 70%,#fff) 7px 10px)`;
-function shadow(){
- const q=1+(+$("qv").value)/100,p=SU/SP/q,vol=SP*(q-1)*(1+p)/2,v=Math.min(40,40*vol/SR),pr=40-v;
- const parts=[["Hospital & outpatient facility prices",pr*.72,"#e0115f"],["Markups on drugs given in clinics & hospitals",pr*.14,"#d98a00"],["Other service prices (labs, imaging fees, ambulance…)",pr*.14,"#c2410c"],["Sicker population (obesity, chronic disease)",v*.65,"#3a6fd8"],["More imaging & procedures",v*.35,"#00a3a3"]];
- $("qL").textContent="+"+$("qv").value+"%";$("pPts").textContent=Math.round(pr);$("pRat").textContent=p.toFixed(1)+"×";
- $("shRows").innerHTML=parts.map(d=>`<div class="row"><span class="nm">${d[0]}</span><span class="bar"><i style="width:${(d[1]/40*100).toFixed(1)}%;background:${hat(d[2])}"></i></span><span class="n">${d[1].toFixed(0)} pts</span></div>`).join("");
- const full=[...EX.slice(0,7).map(d=>[d[0],d[1],d[2],0]),...parts.map(d=>[d[0],d[1],d[2],1])];
- $("fullBar").innerHTML=full.map(d=>`<div style="flex:${d[1]};background:${d[3]?hat(d[2]):d[2]}" title="${d[0]}">${d[1]>=6?Math.round(d[1])+"%":""}</div>`).join("");
- $("fullLeg").innerHTML=full.filter(d=>d[1]>=.5).map(d=>`<span style="--c:${d[2]}">${d[0]} ${d[3]?"≈":"~"}${Math.round(d[1])}%</span>`).join("");
+const countries=[
+ ['United States','united-states_3517f35e',14885,78.4,217,95,733,80,5.2,4.5],
+ ['OECD average','',5967,81.1,145,77,473,55,6.5,7.7],
+ ['Norway','norway_3b4abde5',9393,83.1,null,null,458,77,2.6,4],
+ ['Germany','germany_99d672fb',9365,81.1,129,66,810,52,7.9,7],
+ ['Switzerland','switzerland_7139bf0d',9963,84.3,80,34,459,50,6.2,7.9],
+ ['Canada','canada_41ea57c7',7301,81.7,126,58,440,null,4.5,7.6],
+ ['United Kingdom','united-kingdom_82034050',6747,81,156,71,447,66,6.4,8.5],
+ ['Japan','japan_319bfc39',5790,84.1,86,49,null,45,4.9,2.1]
+];
+$('peer').innerHTML=countries.slice(1).map(c=>'<option>'+c[0]+'</option>').join('');
+$('peer').onchange=()=>{
+ const us=countries[0],p=countries[$('peer').selectedIndex+1];
+ const labels=[['Health spending','USD per person · PPP'],['Life expectancy','Years · higher is better'],['Preventable deaths','Per 100,000 · lower is better'],['Treatable deaths','Per 100,000 · lower is better'],['Avoidable admissions','Per 100,000 · lower is better'],['Breast screening','Coverage · higher is better'],['Heart attack mortality','Within 30 days · lower is better'],['Stroke mortality','Within 30 days · lower is better']];
+ $('score').innerHTML='<div><b>Indicator</b></div><div><b>US</b></div><div><b>'+p[0]+'</b></div>'+labels.map(([n,note],i)=>pair(n,us[i+2],p[i+2],Math.max(...countries.map(c=>c[i+2])),i>=5?'%':'',note)).join('');
+ $('oLinks').innerHTML='US spending per person was <b>'+(us[2]/p[2]).toFixed(2)+' times</b> the comparison figure. OECD country notes · '+[us,p].filter(c=>c[1]).map(c=>'<a href="https://www.oecd.org/en/publications/health-at-a-glance-2025_15a55280-en/'+c[1]+'-en.html">'+c[0]+'</a>').join(' / ');
+};$('peer').onchange();
+$('qv').oninput=()=>{
+ const delta=+$('qv').value;
+ $('qL').textContent=(delta>0?'+':'')+delta+'%';
+ $('price').innerHTML='<b style="font-size:30px;color:#ff87b1">'+(14775/7860/(1+delta/100)).toFixed(2)+'×</b> implied US price level vs. peers';
+};$('qv').oninput();
+
+const settings=[['Hospital price reduction',30,'%'],['Retail drug price reduction',50,'%'],['Insurance overhead reduction',50,'%'],['Change in use of care',15,'%',-10],['New prevention and access programs',150,'B'],['Transition costs this year',150,'B'],['Private costs shifted to federal funding',1500,'B']];
+$('levers').innerHTML=settings.map(([n,max,u,min=0],i)=>'<label class="slider"><b id="val'+i+'"></b>'+n+'<input type="range" aria-label="'+n+'" min="'+min+'" max="'+max+'" step="'+(i===6?25:1)+'" id="r'+i+'"></label>').join('');
+function simulate(){
+ const [h,d,a,v,pr,tr,shift]=settings.map((s,i)=>{let val=+$('r'+i).value;$('val'+i).textContent=(i>3?'$':'')+val+s[2];return val});
+ const hospital=1817.7*h/100,drug=523.8*d/100,admin=326.7*a/100;
+ const use=(4921-hospital-drug)*v/100,net=use+pr+tr-hospital-drug-admin;
+ const fed=shift+net*1831.9/5711.6,priv=net*2945.9/5711.6-shift,local=net-fed-priv;
+ const billions=x=>(x<-.049?'−':x>.049?'+':'')+'$'+Math.abs(x).toFixed(1)+'B';
+ const each=x=>(x<-.5?'−':x>.5?'+':'')+usd(Math.abs(x));
+ const threshold=(hospital+drug+admin-pr-tr)*100/(4921-hospital-drug);
+ const check=threshold<0?'Use would need to fall by '+Math.abs(threshold).toFixed(2)+'% to offset added costs.':'Use could grow by '+threshold.toFixed(2)+'% before costs exceed the baseline.';
+ $('impact').innerHTML='<div class="big">'+billions(net)+'</div><p>'+ (net<0?'Lower':net>0?'Higher':'Unchanged')+' national spending · $'+((5711.6+net)/1000).toFixed(3)+'T total</p><div class="callout"><b>Break-even point</b><br>'+check+'</div><div class="ledger">'+ledger([['Hospital prices',billions(-hospital)],['Retail drug prices',billions(-drug)],['Insurance expenses',billions(-admin)],['Use after price changes',billions(use)],['Programs and transition',billions(pr+tr)]])+'</div><h3 class="space">Who would pay?</h3><div class="ledger">'+ledger([['Federal budget',billions(fed)],['State and local budgets',billions(local)],['All private sources',billions(priv)],['Private change per resident',each(priv*1000/342.7)],['Hospital revenue change',billions((1817.7-hospital)*v/100-hospital)]])+'</div><p class="note space">The funding shift moves costs between payers without changing total spending. Hospital revenue is part of the total. The per-resident figure is an illustration before taxes.</p>';
 }
-$("qv").oninput=shadow;shadow();
-
-
+function resetModel(i){
+ $('preset').selectedIndex=i;
+ const preset=[[0,0,0,0,0,0,0],[8,15,0,0,0,10,0],[0,0,0,3,25,10,200],[8,15,15,2,25,15,100]][i];
+ preset.forEach((v,j)=>$('r'+j).value=v);simulate();
+}
+$('levers').oninput=()=>{$('preset').selectedIndex=4;simulate()};
+$('clear').onclick=()=>resetModel(0);$('preset').onchange=()=>resetModel($('preset').selectedIndex);resetModel(0);
+const links=Array.from(document.querySelectorAll('nav a'));
+function mark(){
+ let current=links[0];for(const l of links)if(document.querySelector(l.hash).getBoundingClientRect().top<=110)current=l;
+ links.forEach(l=>{if(l===current)l.setAttribute('aria-current','location');else l.removeAttribute('aria-current')});
+}
+window.addEventListener('scroll',mark,{passive:true});mark();
 // incentives
 const INC=[
  ["Hospital consolidation","1%","of 1,000+ hospital mergers (2002–2020) the FTC moved to block",
@@ -458,18 +657,18 @@ const INC=[
   "Buy many practices in one area, gain bargaining power, raise prices and volume, sell within 3–7 years. Charges per claim rose 20%; gastroenterology prices rose 28%. PE-owned primary care charged 7.8% more for office visits. PE hospital acquisitions are linked to more adverse events.",
   "PE says it brings capital and efficiency; one 2026 study found PE primary-care practices saw 11% more patients."],
  ["Medicare Advantage overpayment","$76B","more paid to private MA plans in 2026 than traditional Medicare would cost for the same people (MedPAC)",
-  "Plans record more diagnoses (coding intensity), which raises their risk-adjusted payment, and attract healthier-than-average enrollees (favorable selection). Prior authorization and narrow networks also hold down plan costs. This is taxpayer money flowing to insurers.",
+  "Plans record more diagnoses (coding intensity), which raises their risk-adjusted payment, and attract healthier-than-average enrollees (favorable selection). Prior authorization and narrow networks also hold down plan costs. The figure is a modeled payment difference. Plans also use payments to fund additional benefits.",
   "The industry disputes MedPAC's method and says MA delivers extra benefits and lower out-of-pocket costs that seniors value."],
  ["PBM self-dealing","$7.3B","PBM-affiliated pharmacies earned above drug acquisition cost on specialty generics, 2017–22 (FTC)",
-  "The three biggest PBMs are owned by insurers (CVS/Aetna, Cigna, UnitedHealth). They steered prescriptions to their own pharmacies, with markups of hundreds to thousands of percent on cancer and HIV generics. Rebates tied to list prices reward higher list prices, and patients' coinsurance is figured on the list price.",
+  "The three largest PBMs belong to groups that also own insurers. They steered prescriptions to their own pharmacies, with markups of hundreds to thousands of percent on cancer and HIV generics. Rebates tied to list prices reward higher list prices, and some patients pay coinsurance based on prices before rebates.",
   "CVS called the FTC sample cherry-picked outliers; PBMs say they save employers billions overall."],
  ["Non-profit tax exemptions","$25.7B","yearly gap between non-profit hospitals' tax breaks and their charity care and community spending (Lown)",
-  "Non-profit hospitals pay no income or property tax in exchange for community benefit, but the rules set no minimum. About half spend less on charity care and community investment than their tax breaks are worth,.",
+  "Non-profit hospitals pay no income or property tax in exchange for community benefit, but the rules set no minimum. About half spend less on charity care and community investment than their tax breaks are worth.",
   "Hospitals say Lown understates benefit by excluding Medicaid shortfalls, teaching and research."],
  ["Billing as a business","~30%","of the US cost gap goes to administration, on the insurer and provider sides combined",
-  "Every party staffs up to win the coding war: insurers deny and require prior authorization, providers hire coders to maximize claims, and consultants sell 'revenue cycle' services to both. Hospital-owned clinics add facility fees for the same visit. None of this improves care.",
+  "Every party staffs up to win the coding war: insurers deny and require prior authorization, providers hire coders to maximize claims, and consultants sell 'revenue cycle' services to both. Hospital-owned clinics add facility fees for the same visit. The benefits of these activities vary.",
   "Payers argue prior authorization curbs unnecessary care and fraud; some of it does."],
- ["High list prices for drugs","$1,126","US retail drug spending per person vs $536 in peer countries",
+ ["High list prices for drugs","$1,126","US retail drug spending per person vs $536 in peer countries, 2021",
   "Patent extensions and 'thickets' delay generics, and US law long barred Medicare from negotiating prices. Manufacturers' gross margins average about 71%. Peers pay less by negotiating once, nationally.",
   "Drugmakers say US prices fund most global R&D, and lower prices would slow new cures; economists debate how much."]];
 $("incCards").innerHTML=INC.map(c=>`<div class="card"><h3>${c[0]}</h3><div class="big" style="font-size:32px">${c[1]}</div><div class="note" style="margin-bottom:8px">${c[2]}</div><p style="font-size:15px">${c[3]}</p><p class="note" style="margin:0"><b>Industry view:</b> ${c[4]}</p></div>`).join("");
@@ -482,25 +681,13 @@ const REF=[
  ["Review of 22 analyses (Cai et al., 2020)","US and state single-payer plans","19 of 22 project first-year savings","Savings rely on simplified billing and negotiated drug prices"]];
 $("refRows").innerHTML=REF.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("");
 
-// comparison chart
-const CMP=[["United States",14885,"#ff5c96"],["Norway / Germany / Switzerland",9650,"#4fb3e8"],["Large wealthy peers (avg)",7860,"#8aa0cc"],["OECD average",6000,"#5d6f99"]];
-const cs=$("cmpS");
-function drawC(){const W=cs.clientWidth,H=cs.clientHeight,n=CMP.length,bh=Math.min(46,(H-20)/n-26),max=16000,lab=W<520;
- let h="";CMP.forEach((d,i)=>{const y=i*(bh+30)+18,w=(W-70)*d[1]/max;
-  h+=`<text x="0" y="${y-6}" fill="#c9d3ec" font-size="14" font-family="Red Hat Text">${d[0]}${i===1?" (≈$9,300–10,000)":""}</text>`;
-  h+=`<rect x="0" y="${y}" width="${w}" height="${bh}" rx="4" fill="${d[2]}"/>`;
-  h+=`<text x="${w+8}" y="${y+bh/2+5}" fill="#fff" font-size="15" font-weight="700" font-family="Red Hat Text">${i===1?"≈":""}$${d[1].toLocaleString("en-US")}</text>`;
-  if(i>0&&!lab)h+=`<text x="${w-8}" y="${y+bh/2+5}" fill="#0b1f4b" font-size="13" font-weight="700" text-anchor="end" font-family="Red Hat Text">${(14885/d[1]).toFixed(1)}× less</text>`});
- cs.innerHTML=h}
-const ro2=new ResizeObserver(drawC);ro2.observe(cs);
-
-// myths
-const MY=[["Americans use more care","The US has fewer physician visits and fewer hospital days per person. Counting extra imaging and a sicker population, Americans get maybe ~10% more care — about 8 points of the gap, versus ~80 points from prices and admin."],
- ["Too many specialists","About 43% of US physicians are in primary care, the same as the peer average."],
- ["Doctors are the problem","US physicians earn ~2× peers and that's ~10% of the excess — real, but administration (~30%) is three times bigger."],
- ["Drug companies take most of it","Retail drugs are 9% of spending. Prices are ~2× peers per person, but hospitals (31%) and clinics (21%) dwarf them."],
- ["Insurers keep most premiums","They keep ~12–15% of private premiums. Their bigger cost is indirect: the billing complexity they force on every provider."],
- ["Spending buys better health","US life expectancy is the lowest among the 11 rich countries studied, with the highest infant mortality."]];
+const MY=[
+["A higher average means everyone spends more","A small group incurs a large share of annual expenses. A national average hides the variation."],
+["Americans use more of every service","Americans have fewer in-person physician visits and hospital discharges than many peers but more CT scans. A visit count misses the intensity of care."],
+["Clinical bills are physician pay","A clinic pays other staff, buys supplies and covers overhead from those bills."],
+["Retail prescriptions represent all drug spending","Infused drugs and medicines used during a hospital stay can appear under clinical or hospital services."],
+["The insurer always pays claims with its own funds","In a self-funded plan the employer carries claims risk, even if the insurance card shows the administrator’s brand."],
+["Higher spending guarantees better results","The US performs well on some acute outcomes and poorly on avoidable admissions. Health also depends on circumstances outside the health system."]];
 $("myths").innerHTML=MY.map(m=>`<div class="card"><div class="myth">Belief: ${m[0]}</div><div>${m[1]}</div></div>`).join("");
 }
 </script>
